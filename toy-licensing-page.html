@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapWorld™ — Toy Concept Licensing</title>
+  <meta name="description" content="SnapWorld™ is a modular construction toy concept available for licensing. Presenting to toy manufacturers and licensing partners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f9f7f4;
+      --ink: #111010;
+      --ink-light: #444240;
+      --ink-muted: #888480;
+      --accent: #D4A853;
+      --accent-light: #f0dba8;
+      --accent-muted: #f5ecd3;
+      --border: rgba(17,16,16,0.08);
+      --radius: 20px;
+      --section-gap: 140px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 60px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 10px 22px;
+      border: 1.5px solid var(--ink);
+      border-radius: 100px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--ink); color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 40px 80px;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 20%, var(--accent-muted) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 15% 80%, rgba(212,168,83,0.12) 0%, transparent 60%),
+        var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,168,83,0.15);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 900px; height: 900px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,168,83,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(212,168,83,0.12);
+      border: 1px solid rgba(212,168,83,0.3);
+      border-radius: 100px;
+      padding: 7px 16px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s ease forwards;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s ease forwards;
+    }
+
+    .hero-title .italic { font-style: italic; color: var(--accent); }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s ease forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(17,16,16,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(17,16,16,0.2); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      padding: 16px 32px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: rgba(17,16,16,0.03); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s ease forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--ink-muted), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* ── MOCK PRODUCT IMAGE STRIP ── */
+    .product-strip {
+      padding: 60px 40px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .strip-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 40px;
+    }
+
+    .strip-images {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .strip-card {
+      width: 180px;
+      height: 180px;
+      border-radius: var(--radius);
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .strip-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, var(--accent-muted));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .strip-card:hover::before { opacity: 1; }
+    .strip-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(17,16,16,0.08); }
+
+    .strip-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--accent-muted);
+      border: 1px solid var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      padding: var(--section-gap) 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--accent-light);
+      max-width: 40px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      background: var(--ink);
+      padding: var(--section-gap) 60px;
+    }
+
+    .video-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .video-inner .section-label { color: var(--accent); justify-content: center; }
+    .video-inner .section-label::after { display: none; }
+    .video-inner .section-title { color: var(--white); }
+    .video-inner .section-body { color: rgba(255,255,255,0.55); margin: 0 auto 52px; }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1a1a1a;
+      box-shadow: 0 60px 120px rgba(0,0,0,0.6);
+    }
+
+    .video-frame iframe,
+    .video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Placeholder when no real video */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #1c1c1c, #2a2a2a);
+      color: rgba(255,255,255,0.5);
+    }
+
+    .play-btn {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 0 16px rgba(212,168,83,0.12);
+    }
+    .play-btn:hover { transform: scale(1.1); box-shadow: 0 0 0 24px rgba(212,168,83,0.08); }
+
+    .play-btn svg { margin-left: 4px; }
+
+    .video-caption {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-item:hover {
+      border-color: var(--accent-light);
+      box-shadow: 0 8px 32px rgba(212,168,83,0.08);
+      transform: translateX(4px);
+    }
+
+    .feature-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 32px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .feature-text p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .features-visual {
+      position: relative;
+    }
+
+    .visual-card {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .visual-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--accent-muted);
+      z-index: 0;
+    }
+
+    .visual-placeholder {
+      position: relative;
+      z-index: 1;
+      font-size: 5rem;
+      margin-bottom: 16px;
+    }
+
+    .visual-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .visual-tag {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 18px;
+      background: var(--accent-muted);
+      border: 1px solid var(--accent-light);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ── CONCEPT ── */
+    .concept-section {
+      background: var(--off-white);
+      padding: var(--section-gap) 60px;
+    }
+
+    .concept-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-number span { color: var(--accent); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .concept-visual-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .concept-img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-img-main::after {
+      content: 'Product Image';
+      position: absolute;
+      bottom: 20px; left: 0; right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .concept-img-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .concept-img-small {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .concept-img-small::after {
+      content: 'Detail';
+      position: absolute;
+      bottom: 12px; left: 0; right: 0;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ── LICENSING ── */
+    .licensing-section {
+      padding: var(--section-gap) 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .licensing-card {
+      background: var(--ink);
+      border-radius: 32px;
+      padding: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .licensing-card::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,83,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .licensing-label { color: var(--accent); }
+    .licensing-title { color: var(--white); }
+    .licensing-body { color: rgba(255,255,255,0.55); }
+
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 10px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus { border-color: var(--accent); background: rgba(255,255,255,0.09); }
+
+    textarea.form-input { resize: vertical; min-height: 100px; }
+
+    .form-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .form-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .contact-alt {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-alt p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 16px;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .contact-email:hover { opacity: 0.8; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+      padding: 48px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .footer-logo span { color: var(--accent); }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-legal {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+
+      .section { padding: 80px 24px; }
+      .video-section { padding: 80px 24px; }
+      .concept-section { padding: 80px 24px; }
+      .licensing-section { padding: 80px 24px; }
+
+      .features-grid { grid-template-columns: 1fr; }
+      .features-visual { display: none; }
+
+      .concept-inner { grid-template-columns: 1fr; gap: 40px; }
+      .concept-visual-col { order: -1; }
+
+      .licensing-card {
+        grid-template-columns: 1fr;
+        padding: 40px 28px;
+        gap: 40px;
+      }
+
+      footer { flex-direction: column; text-align: center; }
+      .footer-legal { text-align: center; }
+
+      .strip-card { width: 140px; height: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Snap<span>World</span>™</a>
+  <ul class="nav-links">
+    <li><a href="#video">See It Live</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#concept">The Concept</a></li>
+    <li><a href="#licensing">Licensing</a></li>
+  </ul>
+  <a href="#licensing" class="nav-cta">Contact Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Toy Concept · Available for Licensing</div>
+
+  <h1 class="hero-title">
+    Build.<br><span class="italic">Imagine.</span><br>Connect.
+  </h1>
+
+  <p class="hero-tagline">
+    SnapWorld™ is a modular construction toy concept designed to spark open-ended creativity in children ages 3–10 — engineered for manufacturability, loved for play.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#video" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M6 4l6 4-6 4V4z" fill="currentColor"/>
+      </svg>
+      Watch the Concept
+    </a>
+    <a href="#licensing" class="btn-ghost">Licensing Enquiry →</a>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PRODUCT STRIP -->
+<div class="product-strip">
+  <p class="strip-label">Product Visual Overview — Replace with actual product photos</p>
+  <div class="strip-images">
+    <div class="strip-card">
+      <div class="strip-icon">🧩</div>
+      <span>Base Set</span>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon">🔧</div>
+      <span>Connector Kit</span>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon">🎨</div>
+      <span>Color Series</span>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon">🏗️</div>
+      <span>Builder Pack</span>
+    </div>
+    <div class="strip-card">
+      <div class="strip-icon">🌟</div>
+      <span>Premium Set</span>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+  <div class="video-inner">
+    <div class="section-label reveal">Product Demo</div>
+    <h2 class="section-title reveal reveal-delay-1">See SnapWorld™ in Action</h2>
+    <p class="section-body reveal reveal-delay-2">
+      Watch how children interact with the product — intuitive assembly, endless configurations, and genuine joy.
+    </p>
+
+    <div class="video-frame reveal reveal-delay-3">
+      <!--
+        TO EMBED YOUR VIDEO:
+
+        Option A — YouTube:
+        Replace the placeholder below with:
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+
+        Option B — Vimeo:
+        <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID" allowfullscreen></iframe>
+
+        Option C — Hosted MP4:
+        <video controls poster="thumbnail.jpg">
+          <source src="your-video.mp4" type="video/mp4">
+        </video>
+      -->
+      <div class="video-placeholder">
+        <div class="play-btn" onclick="this.style.transform='scale(0.95)'; setTimeout(()=>this.style.transform='',150)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <path d="M8 5v14l11-7L8 5z"/>
+          </svg>
+        </div>
+        <span style="font-size:0.85rem; letter-spacing:0.05em;">Replace with your product video</span>
+      </div>
+    </div>
+    <p class="video-caption">Prototype demonstration · HD quality available on request</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section">
+    <div class="features-grid">
+
+      <!-- Left: text + list -->
+      <div>
+        <div class="section-label reveal">Key Features</div>
+        <h2 class="section-title reveal reveal-delay-1">What Makes It Different</h2>
+        <p class="section-body reveal reveal-delay-2">
+          Designed with both play value and production economics in mind — every feature serves a purpose.
+        </p>
+
+        <div class="features-list">
+          <div class="feature-item reveal reveal-delay-1">
+            <div class="feature-num">01</div>
+            <div class="feature-text">
+              <strong>Universal Snap System</strong>
+              <p>Any piece connects to any other — zero frustration, infinite configurations.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-delay-2">
+            <div class="feature-num">02</div>
+            <div class="feature-text">
+              <strong>Child-Safe Materials</strong>
+              <p>Sized for ages 3+, ASTM / EN71 compliant. No sharp edges, no small parts risk.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-delay-3">
+            <div class="feature-num">03</div>
+            <div class="feature-text">
+              <strong>Injection-Mold Ready</strong>
+              <p>All geometry is manufacturable. Mold cost estimates available on request.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-delay-4">
+            <div class="feature-num">04</div>
+            <div class="feature-text">
+              <strong>Expandable Line</strong>
+              <p>Core set + 6 expansion packs designed. SKU strategy included in the pitch deck.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal">
+            <div class="feature-num">05</div>
+            <div class="feature-text">
+              <strong>Open-Ended Play</strong>
+              <p>No instruction booklets required. Encourages STEM thinking and spatial reasoning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: visual card -->
+      <div class="features-visual reveal">
+        <div class="visual-card">
+          <div class="visual-placeholder">🧩</div>
+          <p class="visual-note">Product render / lifestyle photo<br>goes here</p>
+          <div class="visual-tag">Ages 3 – 10 · ASTM Compliant</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept-section" id="concept">
+  <div class="concept-inner">
+
+    <div>
+      <div class="section-label reveal">The Concept</div>
+      <h2 class="section-title reveal reveal-delay-1">A Toy Built for How Kids Actually Play</h2>
+      <p class="section-body reveal reveal-delay-2">
+        SnapWorld™ was developed after 18 months of observing real play behavior. Children don't follow instructions — they invent. The entire system is designed around that truth.
+      </p>
+      <p class="section-body reveal reveal-delay-3" style="margin-top: 16px;">
+        Each unit snaps, rotates, and stacks in three axes. There are no "wrong" connections. The aesthetic is deliberately neutral — no licensed characters, no screen dependency — making it brand-agnostic and globally distributable.
+      </p>
+
+      <div class="concept-stats">
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-number">48<span>+</span></div>
+          <div class="stat-label">Unique pieces in the core set</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-number">3<span>–</span>10</div>
+          <div class="stat-label">Target age range</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-number">6<span>x</span></div>
+          <div class="stat-label">Expansion sets designed and ready</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-4">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Possible build configurations</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-visual-col reveal">
+      <div class="concept-img-main">🧸</div>
+      <div class="concept-img-row">
+        <div class="concept-img-small">🔩</div>
+        <div class="concept-img-small">🌈</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LICENSING -->
+<section class="licensing-section" id="licensing">
+  <div class="licensing-card reveal">
+
+    <div>
+      <div class="section-label licensing-label">Licensing</div>
+      <h2 class="section-title licensing-title">Available for Licensing</h2>
+      <p class="section-body licensing-body">
+        We are actively seeking a manufacturing partner to bring SnapWorld™ to market. Full intellectual property, CAD files, and go-to-market documentation are included in the licensing package.
+      </p>
+
+      <div class="contact-alt">
+        <p>Prefer to reach out directly?</p>
+        <a href="mailto:licensing@snapworld.com" class="contact-email">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M1 5l7 5 7-5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          licensing@snapworld.com
+        </a>
+      </div>
+
+      <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <p style="font-size:0.78rem; color:rgba(255,255,255,0.3); line-height:1.8;">
+          📄 Full pitch deck available under NDA<br>
+          🏭 CAD + mold-ready files available<br>
+          ⚖️ Open to exclusive &amp; non-exclusive agreements
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Company Name</label>
+        <input class="form-input" type="text" placeholder="Your company" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contact Name</label>
+        <input class="form-input" type="text" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@company.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell us about your interest and manufacturing capabilities…"></textarea>
+      </div>
+      <button class="form-btn">Send Licensing Enquiry →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Snap<span>World</span>™</div>
+  <p class="footer-note">A toy concept by [Inventor Name] · All rights reserved</p>
+  <p class="footer-legal">
+    Confidential Licensing Presentation<br>
+    © 2025 SnapWorld™ · Patent Pending
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--ink)' : '';
+    });
+  });
+</script>
+</body>
+</html>
